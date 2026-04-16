@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: video-stream-app
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: video-stream
+
+  template:
+    metadata:
+      labels:
+        app: video-stream
+
+    spec:
+      containers:
+      - name: video-stream
+        image: video-stream-app
+        ports:
+        - containerPort: 5000
